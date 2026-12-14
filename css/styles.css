@@ -152,7 +152,8 @@ html[dir="rtl"] .search-box { padding: 4px 4px 4px 6px; }
 .pill.is-hidden { display: none; }
 .mobile-menu-btn { display: none; }
 .cat-nav { border-top: 1px solid var(--border); background: #fff; }
-.cat-nav__inner { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; min-height: 44px; }
+.cat-nav__inner { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; min-height: 44px; -webkit-overflow-scrolling: touch; -webkit-mask-image: linear-gradient(to left, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to left, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+.cat-nav__inner > * { flex-shrink: 0; }
 .cat-nav__inner::-webkit-scrollbar { display: none; }
 .cat-nav__link { display: inline-flex; align-items: center; gap: 6px; padding: 12px 12px; font-size: 13px; font-weight: 700; color: var(--navy); white-space: nowrap; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
 .cat-nav__link:hover, .cat-nav__link.is-active { color: var(--blue); border-color: var(--blue); }

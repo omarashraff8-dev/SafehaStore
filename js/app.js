@@ -93,6 +93,15 @@
     if (!el) return;
     if (global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    /* On wide screens the links fit, so clone them once to keep the strip moving */
+    if (el.scrollWidth - el.clientWidth <= 6) {
+      Array.prototype.slice.call(el.children).forEach(function (node) {
+        var copy = node.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        el.appendChild(copy);
+      });
+    }
+
     var rtl = global.getComputedStyle(el).direction === 'rtl';
     var paused = false;
     var resumeTimer = null;
@@ -117,7 +126,7 @@
       var max = el.scrollWidth - el.clientWidth;
       if (max > 6 && !paused) {
         if (now >= holdUntil) {
-          offset += dir * 0.05 * dt;
+          offset += dir * Math.max(0.05, max / 14000) * dt;
           if (offset >= max) { offset = max; dir = -1; holdUntil = now + 800; }
           else if (offset <= 0) { offset = 0; dir = 1; holdUntil = now + 800; }
         }
